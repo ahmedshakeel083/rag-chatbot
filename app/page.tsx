@@ -3,6 +3,18 @@ import Image from "next/image";
 export default function Home() {
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+      <h1 className="text-2xl font-bold text-black dark:text-zinc-50">
+        Welcome to Next.js!
+      </h1>
+      <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+        Get started by editing&nbsp;
+        <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
+          app/page.tsx
+        </code>
+      </p>
+      <p className="text-sm font-medium text-amber-500">
+        This is a warning
+      </p>
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
         <Image
           className="dark:invert h-5 w-[100px]"
