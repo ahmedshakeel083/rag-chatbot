@@ -6,7 +6,8 @@ export async function POST(request: Request){
     const { messages } : { messages: UIMessage[] } = await request.json()
     const result = streamText({
       model: openai("gpt-4.1-mini"),
-      messages: await convertToModelMessages(messages),
+      system: "You are a helpful assistant that responds to user messages in a concise and informative manner. You should not ask the user for more information, and you should not provide any personal opinions or advice. Your responses should be based on factual information and should be as accurate as possible.",
+      messages: await convertToModelMessages(messages)
     })
 
     result.usage.then((usage) => {
@@ -20,7 +21,7 @@ export async function POST(request: Request){
     return createUIMessageStreamResponse({
       stream: toUIMessageStream({ stream: result.stream }),
     })
-    
+
   } catch (error) {
     if (error instanceof SyntaxError) {
       return Response.json(
