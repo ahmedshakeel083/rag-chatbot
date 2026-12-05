@@ -18,39 +18,37 @@ export default function StructuredDataPage(){
           {error.message || "An error occurred while processing your request."}
         </div>
       )}
-      {
-        object?.recipe && (
-          <div className="space-y-6 px-4">
-            <h2 className="text-lg font-bold mb-2">{object.recipe.name}</h2>
-            {object.recipe?.ingredients && (
-              <>
-                <h3 className="text-xl font-semibold mb-4">Ingredients:</h3>
-                <ul className="grid grid-cols-2 gap-4">
-                  {
-                    object.recipe.ingredients.map((ingredient, index: number) => (
-                      <li key={index} className="bg-zinc-50 dark:bg-zinc-800 p-4 rounded-lg">
-                        <p className="font-medium">{ingredient?.name}</p>
-                        <p className="text-zinc-600 dark:text-zinc-400">{ingredient?.quantity}</p>
-                      </li>
-                  ))}
-                </ul>
-              </>
-            )}
-            {object.recipe?.steps && (
-              <>
-                <h3 className="text-xl font-semibold mb-4">Instructions:</h3>
-                <ol className="space-y-4">
-                  {object.recipe.steps.map((step, index: number) => (
+      {object?.recipe && (
+        <div className="space-y-6 px-4">
+          <h2 className="text-lg font-bold mb-2">{object.recipe.name}</h2>
+          {object.recipe?.ingredients && (
+            <>
+              <h3 className="text-xl font-semibold mb-4">Ingredients:</h3>
+              <ul className="grid grid-cols-2 gap-4">
+                {
+                  object.recipe.ingredients.map((ingredient, index: number) => (
                     <li key={index} className="bg-zinc-50 dark:bg-zinc-800 p-4 rounded-lg">
-                      <span className="font-medium mr-2">{index + 1}.</span> {step}
+                      <p className="font-medium">{ingredient?.name}</p>
+                      <p className="text-zinc-600 dark:text-zinc-400">{ingredient?.quantity}</p>
                     </li>
-                  ))}
-                </ol>
-              </>
-            )}
-          </div>
-        )
-      }
+                ))}
+              </ul>
+            </>
+          )}
+          {object.recipe?.steps && (
+            <>
+              <h3 className="text-xl font-semibold mb-4">Instructions:</h3>
+              <ol className="space-y-4">
+                {object.recipe.steps.map((step, index: number) => (
+                  <li key={index} className="bg-zinc-50 dark:bg-zinc-800 p-4 rounded-lg">
+                    <span className="font-medium mr-2">{index + 1}.</span> {step}
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+        </div>
+      )}
 
 
       <form
