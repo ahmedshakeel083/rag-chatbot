@@ -10,14 +10,6 @@ export async function POST(request: Request){
       messages: await convertToModelMessages(messages)
     })
 
-    result.usage.then((usage) => {
-      console.log({
-        inputTokens: usage.inputTokens,
-        outputTokens: usage.outputTokens,
-        totalTokens: usage.totalTokens,
-      })
-    })
-
     return createUIMessageStreamResponse({
       stream: toUIMessageStream({ stream: result.stream }),
     })
