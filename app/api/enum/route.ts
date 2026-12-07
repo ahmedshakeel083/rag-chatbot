@@ -13,7 +13,7 @@ export async function POST(request: Request) {
       prompt: `Classify the sentiment of the following text: ${text}`,
     })
 
-    return new Response.json(result.output)
+    return Response.json(result.output)
   } catch (error) {
     console.error("Error classifying sentiment:", error)
     return new Response("Failed to classify sentiment", { status: 500 })

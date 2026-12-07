@@ -13,21 +13,19 @@ export async function POST(request: Request){
       prompt,
     })
 
-    result.usage.then((usage) => {
-      console.log("Usage:", usage.inputTokens, "input tokens,", usage.outputTokens, "output tokens,", usage.totalTokens, "total tokens")
-    })
     return createUIMessageStreamResponse({
       stream: toUIMessageStream({ stream: result.stream }),
     })
+
   } catch (error) {
     if (error instanceof SyntaxError) {
-      return new Response.json(
+      return Response.json(
         { error: "Request body must be valid JSON" },
         { status: 400 },
       )
     }
     const message = error instanceof Error ? error.message : "Failed to stream completion"
     console.error("Completion request failed:", error)
-    return new Response.json({ error: message }, { status: 500 })
+    return Response.json({ error: message }, { status: 500 })
   }
 }
