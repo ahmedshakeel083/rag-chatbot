@@ -16,13 +16,13 @@ export async function POST(request: Request){
 
   } catch (error) {
     if (error instanceof SyntaxError) {
-      return Response.json(
+      return new Response.json(
         { error: "Request body must be valid JSON" },
         { status: 400 },
       )
     }
     const message = error instanceof Error ? error.message : "Failed to stream chat completion"
     console.error("Chat Completion request failed:", error)
-    return Response.json({ error: message }, { status: 500 })
+    return new Response.json({ error: message }, { status: 500 })
   }
 }

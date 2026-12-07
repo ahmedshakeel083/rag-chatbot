@@ -18,9 +18,9 @@ export async function POST(request: Request){
       }
     })
 
-    return Response.json(image.base64)
+    return new Response.json(image.base64)
   } catch (error) {
     console.error("Error in generating images, reason:", error);
-    return Response.json("Error in generating images", {status: 500})
+    return new Response.json("Error in generating images", {status: 500})
   }
 }
