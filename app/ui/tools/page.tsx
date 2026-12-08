@@ -60,7 +60,29 @@ export default function Tools(){
                       return (
                         <p>{part.errorText}</p>
                       );
-                  }
+                  };
+                case "tool-getLocation":
+                  switch(part.state){
+                    case "input-streaming":
+                      return (
+                      <>
+                        <p>Searching for user</p>
+                        <pre>JSON.stringify(part.input, null, 2)</pre>
+                      </>
+                    );
+                    case "input-available":
+                      return (
+                        <p>Finding where {part.input.name} lives </p>
+                    );
+                    case "output-available":
+                      return (
+                        <p>{part.output}</p>
+                      );
+                    case "output-error":
+                      return (
+                        <p>{part.errorText}</p>
+                      );
+                  };
                 default:
                   return null
               }

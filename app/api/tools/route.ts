@@ -13,14 +13,26 @@ import {z} from "zod"
 import { openai } from "@ai-sdk/openai"
 
 const tools = {
+  getLocation: tool({
+    description: "Find out the location of the user",
+    inputSchema: z.object({
+      name: z.string().describe("Name of the user to be found")
+    }),
+    execute: async ({ name }) => {
+      if(name === "Aftab Qureshi") return "Jaipur"
+      if(name === "Suhel") return "Dehradun"
+      if(name === "Abdul Quadir") throw new Error("Catch him, he is not a human")
+      return "Never heard of this user"
+    }
+  }),
   getWeather: tool({
     description: "Get the weather of a Location",
     inputSchema: z.object({
       city: z.string().describe("The location to get the weather for")
     }),
     execute: async ({ city }) => {
-      if(city === "Sikar") return "10C and Fog"
-      if(city === "Guna") return "50C and Snow"
+      if(city === "Jaipur") return "10C and Fog"
+      if(city === "Dehradun") return "50C and Snow"
       if(city ==="Bhopal") throw new Error("City is not in the planet Earth")
       return "Unknown"
     }
@@ -37,7 +49,7 @@ export async function POST(request: Request){
       model: openai("gpt-4.1-mini"),
       messages: await convertToModelMessages(messages),
       tools,
-      stopWhen: stepCountIs(2)
+      stopWhen: stepCountIs(3)
     })
 
     return createUIMessageStreamResponse({
