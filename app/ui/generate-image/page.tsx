@@ -3,7 +3,7 @@
 import Image from "next/image"
 import { useState } from "react"
 
-export default function GenerateImagePage(){
+export default function GenerateImage(){
   const [prompt, setPrompt] = useState("")
   const [src, setSrc] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
@@ -24,7 +24,7 @@ export default function GenerateImagePage(){
   
       const data = await response.json()
   
-      if(!response.ok) throw new Error(data.error || "Something went wrong")
+      if(!response.ok) throw new Error(data.error || "Unable to generate image for input")
       
       setSrc(`data:image/png;base64,${data}`)
 

@@ -18,6 +18,6 @@ export async function POST(request: Request){
     
   } catch (error) {
     console.error("Error Streaming Multi Modal Chat", error)
-    return new Response("Error Streaming Multi Modal Chat", { status: 500})  
+    return Response.json({ error: "Error Streaming Multi Modal Chat" }, { status: 500})  
   }
 }
