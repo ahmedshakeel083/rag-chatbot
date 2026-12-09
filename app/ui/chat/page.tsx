@@ -2,11 +2,12 @@
 
 import { useState } from "react"
 import { useChat } from "@ai-sdk/react"
+import { MyUIMessage } from "@/app/api/chat/types"
 
 export default function Chat(){
   // const [messages, setMessages] = useState([])
   const [text, setText] = useState("")
-  const { messages, sendMessage, status, error, stop } = useChat()
+  const { messages, sendMessage, status, error, stop } = useChat<MyUIMessage>()
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -25,6 +26,10 @@ export default function Chat(){
         )}
         {messages.map((message) => (
           <div key={message.id} className="mb-4">
+            <div className="flex items-center gap-2 mt-2 text-xs text-gray-400">
+              {message.metadata?.totalTokens && <span>{message.metadata.totalTokens} tokens</span>}
+              {message.metadata?.createdAt && <span>@{" "}{new Date(message.metadata.createdAt).toLocaleDateString([], {hour: "2-digit", minute:"2-digit", hour12: true})}</span>}
+            </div>
             <strong>{message.role === "user" ? "You" : "AI"}</strong>:
             {message.parts.map((part, index) => {
               switch(part.type){

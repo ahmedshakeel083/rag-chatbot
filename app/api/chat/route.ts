@@ -1,9 +1,10 @@
-import { UIMessage, streamText, convertToModelMessages, createUIMessageStreamResponse, toUIMessageStream } from "ai"
+import { streamText, convertToModelMessages, createUIMessageStreamResponse, toUIMessageStream } from "ai"
 import { openai } from "@ai-sdk/openai"
+import { MyUIMessage } from "./types"
 
 export async function POST(request: Request){
   try {
-    const { messages } : { messages: UIMessage[] } = await request.json()
+    const { messages } : { messages: MyUIMessage[] } = await request.json()
     const result = streamText({
       model: openai("gpt-4.1-mini"),
       system: "You are a helpful assistant that responds to user messages in a concise and informative manner. You should not ask the user for more information, and you should not provide any personal opinions or advice. Your responses should be based on factual information and should be as accurate as possible.",
@@ -11,7 +12,13 @@ export async function POST(request: Request){
     })
 
     return createUIMessageStreamResponse({
-      stream: toUIMessageStream({ stream: result.stream }),
+      stream: toUIMessageStream({ 
+        stream: result.stream,
+        messageMetadata: ({ part }) => {
+          if(part.type === "start") return { createdAt: Date.now() }
+          if(part.type === "finish") return { totalTokens: part.totalUsage.totalTokens }
+        }
+      }),
     })
 
   } catch (error) {
