@@ -5,7 +5,6 @@ import { useChat } from "@ai-sdk/react"
 import { MyUIMessage } from "@/app/api/chat/types"
 
 export default function Chat(){
-  // const [messages, setMessages] = useState([])
   const [text, setText] = useState("")
   const { messages, sendMessage, status, error, stop } = useChat<MyUIMessage>()
 
